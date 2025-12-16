@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promo Code Example</title>
+</head>
+<body>
+  <h2>Apply Promo Code</h2>
+  
+  <!-- Input form for promo code -->
+  <label for="promoCode">Enter your promo code:</label>
+  <input type="text" id="promoCode" name="promoCode">
+  <button onclick="applyPromoCode()">Apply</button>
+
+  <!-- Display discount info -->
+  <div id="discountMessage"></div>
+  <div id="totalPrice">Total: $100.00</div>
+
+  <script>
+    // Sample promo code validation
+    const validPromoCodes = {
+      'GURV2025': 20, // 20% discount
+      'NEWYEAR25': 25, // 25% discount
+    };
+
+    function applyPromoCode() {
+      const promoCodeInput = document.getElementById("promoCode").value.toUpperCase();
+      const discountMessage = document.getElementById("discountMessage");
+      const totalPriceElement = document.getElementById("totalPrice");
+      let totalPrice = 100; // Example total price
+
+      if (validPromoCodes[promoCodeInput]) {
+        const discountPercent = validPromoCodes[promoCodeInput];
+        const discountAmount = (discountPercent / 100) * totalPrice;
+        const newTotal = totalPrice - discountAmount;
+
+        discountMessage.innerHTML = `Promo applied! You get a ${discountPercent}% discount.`;
+        totalPriceElement.innerHTML = `New Total: $${newTotal.toFixed(2)}`;
+      } else {
+        discountMessage.innerHTML = "Invalid promo code.";
+      }
+    }
+  </script>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+  function applyPromoCode() {
+    const promoCodeInput = document.getElementById("promoCode").value.toUpperCase();
+    
+    $.get(`/apply_promo?promo_code=${promoCodeInput}`, function(response) {
+      if (response.success) {
+        document.getElementById("discountMessage").innerHTML = response.message;
+        document.getElementById("totalPrice").innerHTML = `New Total: $${response.new_total.toFixed(2)}`;
+      } else {
+        document.getElementById("discountMessage").innerHTML = response.message;
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
